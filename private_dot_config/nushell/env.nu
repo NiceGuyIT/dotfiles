@@ -207,5 +207,5 @@ $env.CLAUDE_CODE_DISABLE_MOUSE = 1
 
 # https://code.claude.com/docs/en/env-vars#variables
 $env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = 1
-$env.DISABLE_TELEMETRY = ''
+$env.DISABLE_TELEMETRY = 1
 $env.DISABLE_ERROR_REPORTING = 1
