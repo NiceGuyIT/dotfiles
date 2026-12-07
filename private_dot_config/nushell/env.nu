@@ -204,3 +204,8 @@ $env.COLORTERM = 'truecolor'
 # The down side is the mouse is now up/down arrow and scrolls through history.
 $env.CLAUDE_CODE_NO_FLICKER = 1
 $env.CLAUDE_CODE_DISABLE_MOUSE = 1
+
+# https://code.claude.com/docs/en/env-vars#variables
+$env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = 1
+$env.DISABLE_TELEMETRY = ''
+$env.DISABLE_ERROR_REPORTING = 1
