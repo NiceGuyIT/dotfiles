@@ -41,6 +41,9 @@ Any deferred item, follow-up, "later", out-of-scope note, or known gap gets its 
 acceptance-criteria line; apply the section 1 test first). A doc that contradicts the live system is always tracked,
 even when corrected in the current PR. Never leave a bare note with no owning issue.
 
+Exception: a gap in, error in, or contradiction with `docs/specification.md` or `docs/standards.md` is never filed. It is
+reported to the user, who decides it first (`spec-first.md`).
+
 ## 4. Human steps gate the MERGE, never the code
 
 IAM grants, secrets, queues, firewall rules, credential rotation and other human actions are preconditions of MERGING,
@@ -67,6 +70,8 @@ console or secret store, resolve an open decision, or ask a question. Before eve
 - Preflight on EVERY issue: re-read every AC and confirm the agent can complete it with repo access alone and only
   what is written. Any "no" is fixed before handoff. The result decides `AI Agent` (section 6).
 - Configuration issues enumerate the whole family from the source of truth (`completeness-invariant-sweep.md`).
+- An issue implementing a requirement names every `SPEC-` / `STD-` id it implements, and each id is already on
+  `origin/main` (`git fetch origin` first). Otherwise it is not filed and not queued (`spec-first.md`).
 
 ## 6. Filing vs working an issue
 
@@ -77,7 +82,8 @@ Queue by default: an issue that PASSES the section 5 preflight gets `AI Agent = 
 same applies when an existing issue becomes workable (`yt issue update` / `yt issue set-field`, or `yt issue apply`
 when the field is not writable that way). Leave `AI Agent` unset ONLY when the issue is not workable, and say why:
 
-- The section 5 preflight fails (open decision, missing external mutation, AC not checkable from the repo).
+- The section 5 preflight fails (open decision, missing external mutation, AC not checkable from the repo, a cited
+  `SPEC-` / `STD-` id not yet on `origin/main`).
 - A human step is also a precondition of STARTING (rare; human steps normally gate the merge only).
 - It depends on an issue not yet Done (link it per section 3; queue it once the dependency is Done).
 - The user said not to queue it, or asked for a draft.

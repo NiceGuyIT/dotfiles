@@ -11,6 +11,7 @@ file states its own scope and rationale.
 - `completeness-invariant-sweep.md` (MANDATORY)
 - `no-internal-names.md` (MANDATORY)
 - `documentation-currency.md` (MANDATORY, includes plans-roadmap)
+- `spec-first.md` (MANDATORY, requirements are human decisions made before code)
 - `youtrack-workflow.md` (MANDATORY compliance gate; drafting reference in the `youtrack-workflow` skill)
 - `git-workflow.md` (Forgejo detail in the `forgejo-pr-workflow` skill)
 - `tooling-gap-discipline.md`
