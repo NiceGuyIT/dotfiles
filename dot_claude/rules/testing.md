@@ -44,3 +44,21 @@ runner cannot do, and create cycles (`youtrack-workflow.md` section 9).
 **Why:** a restore-script PR was gated on a human-run restore the agent could have done itself. A cold build plus four
 full-suite runs, started to check a user's claim, froze the workstation at load average 666 when the measurements
 already existed in the repo's CI file. A criterion to dispatch a workflow from the PR branch created a dependency cycle.
+
+## 3. No guards for retired configuration
+
+Never add, keep, or preserve a check that detects use of a retired, deprecated, obsolete, or sunset configuration item:
+a variable, runner label, flag, env var, setting, image tag, or API. This covers guard scripts, tests, lint rules, CI
+steps, and spec requirements (SPEC/STD clauses).
+
+- Removing the item is the control. Anything still using it fails when the provider goes away, and that failure is the
+  signal that something was missed.
+- When removing or renaming an item, delete its existing guards, tests, fixtures, and spec clauses in the same change,
+  and never leave the old name behind as an example, allowlist entry, or concatenated string.
+- Issue acceptance criteria and PR plans never require a guard for a retired item.
+- Out of scope: checks on names or content that people keep producing (internal names, secrets, naming conventions).
+  The test is whether the thing can still be written by accident after removal. A retired config item cannot.
+- Exception: the user explicitly asks for a specific guard.
+
+**Why:** a guard for something that cannot recur is permanent maintenance and keeps the retired name in the codebase. It
+also blocks the "no references remain" end state.

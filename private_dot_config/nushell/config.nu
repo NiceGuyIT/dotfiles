@@ -991,3 +991,19 @@ use docker/
 
 # Package module to download binaries
 # use package/
+
+def hipfire-key [] { open --raw ($env.HOME | path join .hipfire api-key) | str trim }
+
+def --wrapped pi [...args] {
+  let compose = ($env.HOME | path join projects a8n-run sandbox pi compose.yml)
+  with-env { HIPFIRE_API_KEY: (hipfire-key) } {
+    ^docker compose --file $compose run --rm --volume $"(pwd):/workspace" pi ...$args
+  }
+}
+
+def --wrapped hermes [...args] {
+  let compose = ($env.HOME | path join projects a8n-run sandbox hermes-agent compose.yml)
+  with-env { HIPFIRE_API_KEY: (hipfire-key) } {
+    ^docker compose --file $compose run --rm --volume $"(pwd):/workspace" hermes-agent ...$args
+  }
+}

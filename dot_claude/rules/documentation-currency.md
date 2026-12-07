@@ -7,7 +7,8 @@ completion BLOCKS on this sweep:
    numbers, config keys, env vars. Sweep by the SHAPE of the change, not the one doc you remember. Read every candidate
    from disk THIS TURN (`verify-source-of-truth.md`); a doc remembered from earlier is not evidence of what it says now.
 2. Docs in scope: repo `CLAUDE.md`, `README`, governance docs, `SCHEMA/*.md` and other in-repo docs, code-comment
-   claims, and the plan file. Update every stale hit in the SAME PR.
+   claims, and the plan file. Update every stale hit in the SAME PR. Exception: `docs/specification.md` and
+   `docs/standards.md` are never edited by a change (`spec-first.md`); a stale statement there is reported, not fixed.
 3. NEVER restate mutable status (done / TBD / in-progress / merged / planned) in prose. Status lives in the tracker;
    prose links to the issue and never re-asserts its state.
 4. A stale doc found mid-change but outside its scope: file a linked issue (`youtrack-workflow.md` section 3); do not
