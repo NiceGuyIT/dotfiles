@@ -68,6 +68,9 @@ console or secret store, resolve an open decision, or ask a question. Before eve
   (a caller or test asserting a changed signature) or that the change makes stale (a doc, lockfile, generated file or
   fixture), each extra file named and justified in the PR body.
 - Never hardcode `yt` commands or MCP tool names as the criterion; state the outcome.
+- Never write an AC that needs a local container image build, full release build or launched container (`./build.nu`,
+  `docker build`, `cargo build --release`, "the browsers launch"). State "the CI build job passes on the PR"; CI covers
+  it (`testing.md` section 1).
 - Preflight on EVERY issue: re-read every AC and confirm the agent can complete it with repo access alone and only
   what is written. Any "no" is fixed before handoff. The result decides `AI Agent` (section 6).
 - Configuration issues enumerate the whole family from the source of truth (`completeness-invariant-sweep.md`).

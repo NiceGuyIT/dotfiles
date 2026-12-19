@@ -43,8 +43,9 @@ again is pure duplicate cost. Relying on the repo's own hook is also the tool-fi
 
 When the repo's hooks are active (steps above), the hooks and CI are the ONLY place checks run. NEVER run, by hand or
 in the background, any of: `cargo test` (full or filtered, including a single new test), `cargo clippy`,
-`cargo fmt --check`, `just check` / `just pre-push` / `just pre-commit`, `claude-run test-postgres`, or any other
-suite, linter or type check the hooks or CI already run.
+`cargo fmt --check`, `just check` / `just pre-push` / `just pre-commit`, `claude-run test-postgres`, `docker build`,
+`docker buildx build`, `./build.nu`, `cargo build --release`, or any other suite, linter, type check or build the hooks
+or CI already run.
 
 - Write the code and its tests, commit, and let the hook run them. A hook failure is the feedback.
 - Allowed before the commit: `cargo check` (compile only), and running the deliverable itself as `testing.md` section 1
@@ -53,6 +54,8 @@ suite, linter or type check the hooks or CI already run.
   "covered by the pre-push hook and CI".
 - A leg the hooks cannot run (a Postgres leg, a runner-only check) is left to CI. Say so in the PR body. Do not start
   it locally, and do not retry it.
+- A container image build or full release build is left to CI the same way (`testing.md` section 1). Say so in the PR
+  body.
 - If I notice I ran one, say so to the user at once, with its duration.
 
 **Why:** every extra run costs minutes on a slow workstation and duplicates what the hook and CI run again. In one
