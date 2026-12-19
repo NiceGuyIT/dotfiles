@@ -17,6 +17,11 @@ firewall rules, credential rotation).
 No redundant checks: run the repo's required pre-commit check once and the deliverable's own run once per change; re-run
 only after the code changes.
 
+**Image and release builds are never run locally.** A container image build (`docker build`, `docker buildx build`, a
+repo wrapper such as `./build.nu`) or a full release build (`cargo build --release`) runs in CI only. Test every part
+that does not need the build output, and say in the PR body that CI builds it. Never write or work an acceptance
+criterion that needs a local build or a launched container.
+
 ## 2. No unrequested tests
 
 NEVER run a load, stress, performance, benchmark, IO, network, memory or disk test unless the user's message says "Yes,
@@ -44,6 +49,7 @@ runner cannot do, and create cycles (`youtrack-workflow.md` section 9).
 **Why:** a restore-script PR was gated on a human-run restore the agent could have done itself. A cold build plus four
 full-suite runs, started to check a user's claim, froze the workstation at load average 666 when the measurements
 already existed in the repo's CI file. A criterion to dispatch a workflow from the PR branch created a dependency cycle.
+A local image build for a queued issue duplicated the build CI runs.
 
 ## 3. No guards for retired configuration
 

@@ -38,6 +38,9 @@ signature, or a doc, lockfile, generated file or fixture the change makes stale)
 body". A strict "only these files" wording fails a PR for a necessary ripple edit; the PR-body justification still
 blocks real scope creep.
 
+Build AC: never require a local image build, full release build or container launch. Word it as "the CI build job
+passes on the PR". The runner does not run `./build.nu`, `docker build` or `cargo build --release`.
+
 Ground every claim in the codebase. Invented file paths get caught at code-read time.
 
 A decision that can only be made during implementation (a threshold that falls out of running real fixtures) is an
