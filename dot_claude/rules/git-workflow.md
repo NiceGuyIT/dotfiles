@@ -6,19 +6,30 @@ current branch:
 1. Make the changes.
 2. Create a new branch named for the change (`fix/...`, `feat/...`, `chore/...`).
 3. Commit and push the branch.
-4. Switch back to `main` (the user merges the PR).
+4. Switch back to the base branch (the user merges the PR).
+
+## Base branch (MANDATORY, every repo)
+
+The base branch is the repo's default branch on the remote, never an assumed `main`. Some repos integrate into
+`develop`, others into `main`. Read it live before branching and before opening a PR:
+
+`git ls-remote --symref origin HEAD` (the `ref: refs/heads/<name>` line)
+
+Use that name wherever this file says "base". Cut every branch from it and pass it to `fj pr create --base <base>`
+(`gh pr create --base <base>`). If the repo's docs name a different integration branch than the remote default, stop
+and ask which one is right.
 
 ## Pre-change check (MANDATORY, before the FIRST file edit of every user-requested change)
 
-1. `git fetch origin`, then `git status` and `git log --oneline @..origin/main`.
+1. `git fetch origin`, then `git status` and `git log --oneline @..origin/<base>`.
 2. Decide the state:
-   a. On `main`, no diff vs `origin/main` -> create a new branch named for the change, then edit.
+   a. On the base branch, no diff vs `origin/<base>` -> create a new branch named for the change, then edit.
    b. On a feature branch whose PR is STILL OPEN AND UNMERGED and the edit belongs to that PR -> stay on it.
-   c. Anything else (main behind, previous PR merged, remote branch deleted, stale branch) ->
-      `git checkout main && git pull --ff-only && git checkout -b <new-branch>` BEFORE editing.
+   c. Anything else (base behind, previous PR merged, remote branch deleted, stale branch) ->
+      `git checkout <base> && git pull --ff-only && git checkout -b <new-branch>` BEFORE editing.
 
 A message like "fix X", "also do Y", "you forgot Z" AFTER a previous PR was merged is a NEW change: branch fresh off
-updated main.
+the updated base branch.
 
 ## Checks: the git hooks run them (MANDATORY, before the FIRST commit or push of every change)
 
