@@ -30,9 +30,28 @@ on every creation:
 - One of 3+ related issues (separate PRs) with no epic yet -> ask whether to file the epic first.
 - Few open issues, or no related open work -> top-level, no ask. Never create a catch-all epic to give an issue a parent.
 
-Set `Estimation` in that same create call (omitted silently otherwise). Leave `Start date` and `Sprints` unset unless
-asked. Audit after any session that created issues: every hit for `project: <KEYS> has: -{subtask of}` is a milestone
-root or an issue that fits no existing epic.
+Set `Estimation` in that same create call (omitted silently otherwise), sized per section 2a. Leave `Start date` and
+`Sprints` unset unless asked. Audit after any session that created issues: every hit for
+`project: <KEYS> has: -{subtask of}` is a milestone root or an issue that fits no existing epic.
+
+## 2a. Estimation is agent wall-clock time
+
+`Estimation` is how long the AI runner takes to finish the issue: read the code, edit, commit, and let the hooks and CI
+run. It is not human effort. Pick the tier from this scale, measured on 50 runner-completed CLAUDE issues (median 26m,
+90th percentile 91m, max 156m):
+
+| Estimate | Shape of the work |
+| --- | --- |
+| `15m` | submodule bump, one-line fix, typo, a single doc edit |
+| `30m` | one-file code fix with a test, or a few doc files |
+| `1h` | a feature or fix across 2 to 4 files with tests |
+| `2h` | a change across several modules with new tests and doc updates |
+| `3h` | a redesign across many files |
+
+- Never pad for human review, CI queueing, or uncertainty. Pick the tier by files touched and tests to write.
+- Do NOT re-derive or update this scale during normal work. Run a drift check only when the user asks for one: for about
+  20 recent runner-completed issues, compare `Estimation` with the span from `AI Agent -> Working` to the next
+  `AI Agent` change in `yt issue history`, then propose a revised table for review.
 
 ## 3. No orphan notes
 
