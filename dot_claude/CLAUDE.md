@@ -3,6 +3,12 @@
 Rules live in `~/.claude/rules/` and are auto-discovered (no import needed). Edit those files, not this index. Each
 file states its own scope and rationale.
 
+Issue requests split three ways (`youtrack-workflow.md` section 6a):
+
+- "Find", "continue" or "pick up" an issue, or "there should be an issue": SEARCH and read it. Never file.
+- `/yt-bug`: file a bug now, unknowns included. Plain "file a bug" does the same.
+- `/yt-file`: file a feature or task, complete, after every decision is answered.
+
 - `response-style.md`
 - `user-preferences.md`
 - `testing.md` (MANDATORY)

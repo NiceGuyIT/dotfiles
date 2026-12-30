@@ -10,10 +10,15 @@ quality only.
 
 ## Issue body conventions
 
-An issue is a pure implementation spec. An AI agent or a human must be able to implement it end to end without
-clarification. No "Open questions" section, no "TBD". Every decision the implementation needs is resolved BEFORE filing.
+A feature or task issue is a pure implementation spec. An AI agent or a human must be able to implement it end to end
+without clarification. No "Open questions" section, no "TBD". Every decision the implementation needs is resolved
+BEFORE filing, because an incomplete feature issue would sit in the backlog unworked.
 
-Workflow:
+A bug whose cause is not located is different: it is filed at once with `## Unknowns` and the shape in
+`rules/youtrack-workflow.md` section 6a (`/yt-bug`). The sections below do not apply to it until the cause is located
+and the body is rewritten to this spec shape.
+
+Workflow for a feature or task:
 
 1. Draft the body in conversation context.
 2. List every decision the implementation needs: class names, threshold directions, library choices, file layouts, AC
