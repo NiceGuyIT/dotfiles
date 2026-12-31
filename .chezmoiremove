@@ -15,3 +15,6 @@
 .claude/rules/no-masking.md
 .claude/rules/documentation-provenance.md
 
+# VSCodium
+.config/VSCodium/User/settings.json
+
