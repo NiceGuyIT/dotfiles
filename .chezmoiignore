@@ -38,7 +38,6 @@ profile
 # This has old scripts in it that should be updated to Nushell.
 bin-old/
 
-.idea/
 .vscode/
 atuin/
 bash-completion/

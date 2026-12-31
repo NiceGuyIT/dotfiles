@@ -20,13 +20,6 @@
 # Verbose logging
 VERBOSE=false
 
-# To get the environment, IntelliJ exec's bash as interactive and as a login script. This environmental variable
-# should be used to detect this environment to prevent programs from interacting with the user.
-# https://youtrack.jetbrains.com/articles/IDEA-A-19/Shell-Environment-Loading
-#if [ -z "$INTELLIJ_ENVIRONMENT_READER" ]; then
-#	return
-#fi
-
 # Sharetribe requires the ruby environment setup as part of the login.
 # Move the path munging before tty detection.
 # TODO: Move all path related code before the tty detection.
@@ -104,10 +97,6 @@ pathmunge "${HOME}/.yarn/bin"
 
 # Current directory
 pathmunge "."
-
-# JetBrains Toolbox App
-pathmunge "${HOME}/.local/share/JetBrains/Toolbox/scripts"
-
 
 # Sharetribe requires the ruby environment setup as part of the login.
 # Move the path munging before tty detection.
@@ -814,8 +803,6 @@ fi
 if [[ $EUID -ne 0 ]] && tty >/dev/null
 then
 	# This is after the cleanup so that it will start a new agent if the last agent was deleted
-	# The banner on STDERR is causing JetBrains Gateway to fail to deploy remote IDEs.
-	# https://youtrack.jetbrains.com/issue/CWM-6796
 	# shellcheck disable=SC2046
 	type -P keychain 1>/dev/null 2>&1 && eval $( keychain --eval --agents ssh 2>/dev/null )
 	if [[ "$(uname -s)" == "MINGW"* ]]; then
