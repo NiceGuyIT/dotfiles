@@ -30,7 +30,10 @@ on every creation:
 - One of 3+ related issues (separate PRs) with no epic yet -> ask whether to file the epic first.
 - Few open issues, or no related open work -> top-level, no ask. Never create a catch-all epic to give an issue a parent.
 
-Set `Estimation` in that same create call (omitted silently otherwise), sized per section 2a. Leave `Start date` and
+A bug filed under section 6a skips the questions above: file it top-level and ask afterwards.
+
+Set `Estimation` in that same create call (omitted silently otherwise), sized per section 2a. A bug filed under
+section 6a has no estimate until its cause is located; set it when the bug is queued. Leave `Start date` and
 `Sprints` unset unless asked. Audit after any session that created issues: every hit for
 `project: <KEYS> has: -{subtask of}` is a milestone root or an issue that fits no existing epic.
 
@@ -77,7 +80,8 @@ is the agent's job (`testing.md`).
 ## 5. The working agent must be able to finish the issue alone
 
 The AI runner can only read/change the repo, run checks, and open a PR. It cannot write to YouTrack, touch a cloud
-console or secret store, resolve an open decision, or ask a question. Before every issue creation:
+console or secret store, resolve an open decision, or ask a question. Before every feature or task creation, and
+before a bug is queued (section 6a):
 
 - External mutation (field change, comment, console setting, secret rotation, PR merge) is done NOW, at filing time, and
   recorded under `## Already done, not part of this issue`. A Knowledge Base article is never one of them (section 8).
@@ -98,8 +102,10 @@ console or secret store, resolve an open decision, or ask a question. Before eve
 
 ## 6. Filing vs working an issue
 
-"File / open / queue X" means create the issue with a full spec and STOP: no branch, no code, no PR. "Implement / fix X"
-means the full branch -> change -> test -> PR flow. Ask which when ambiguous.
+"File / open / queue X" means create the issue and STOP: no branch, no code, no PR. A feature or task is created with a
+full spec; a bug follows section 6a. "Implement / fix X" means the full branch -> change -> test -> PR flow. A filing
+word never means working the issue. When it is unclear whether the report is a bug or a feature, ask that one question
+(section 6a).
 
 Queue by default: an issue that PASSES the section 5 preflight gets `AI Agent = Queued` in the SAME create call; the
 same applies when an existing issue becomes workable (`yt issue update` / `yt issue set-field`, or `yt issue apply`
@@ -110,10 +116,45 @@ when the field is not writable that way). Leave `AI Agent` unset ONLY when the i
 - A human step is also a precondition of STARTING (rare; human steps normally gate the merge only).
 - It depends on an issue not yet Done (link it per section 3; queue it once the dependency is Done).
 - The user said not to queue it, or asked for a draft.
+- It is a bug whose cause is not located (section 6a).
 
 `AI Agent` is the runner lifecycle (Queued / Working / Needs Review / Done / Failed / Code Review); never park an
 unqueued issue in it. Tag `Needs-Info` ONLY when a person must decide something, with a one-line comment naming the
 decision. A dependency is NOT a reason for `Needs-Info`: the link records it.
+
+## 6a. Bug or feature: what filing means
+
+`Type` separates the two: `Bug` or `Task`. `/yt-bug` files a bug and `/yt-file` files a feature or task. For plain prose
+such as "file an issue", decide the kind from the context. If the context does not settle it, ask one question: "Bug or
+feature?" Ask nothing else before filing.
+
+**Find requests never file.** "Find", "continue", "pick up" or "there should be an issue" means search with `yt`, read
+the match, and report it. No match: say so, list the nearest issues, and ask whether to file. Never file unasked.
+
+**Bug.** The path to a fix is not known and may take several sessions. Missing information never blocks filing.
+
+- Search first. An open issue that covers the symptom is reported and nothing is filed.
+- File in the same turn as the request, before any question: `Type: Bug`, top-level, `AI Agent` unset, no `Estimation`.
+  The cause is unknown, so the issue is not workable or sizeable yet. Say so in the report.
+- The body replaces the section 5 spec shape with `## Symptom`, `## Environment` (version, build, platform),
+  `## Reproduction` (known steps; "unknown" where unknown), `## Evidence` (sanitized logs, screenshot attached),
+  `## Hypotheses` (each labelled unverified, with the code location), `## Unknowns` (each missing fact and how to
+  collect it), `## Related issues`.
+- Ask the follow-up questions after filing. Add each answer or piece of evidence the user supplies with
+  `yt issue comment`; this satisfies section 8 for a bug under troubleshooting.
+- The issue is the handoff to another session or computer. End the report with
+  `Resume anywhere: yt issue inspect <KEY>`.
+- An unqueued `Bug` carrying `## Unknowns` is the troubleshooting phase. When the cause is located, rewrite the body to
+  the spec shape, set `Estimation`, run the section 5 preflight, and queue it. A person-only decision uses the
+  `Needs-Info` tag (section 6).
+
+**Feature or task.** The path is clear only when every question is answered, and an incomplete feature issue would sit
+in the backlog unworked.
+
+- Resolve every open decision with the user BEFORE filing, then file per sections 1 to 6.
+- No `## Unknowns`, no "TBD", no "Open questions" section.
+
+Only a project key that cannot be inferred, or an unreachable `yt`, stops either kind. Report it plainly.
 
 ## 7. Every commit AND every PR references its issues
 

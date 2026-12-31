@@ -13,5 +13,7 @@ Write proper English, short and to the point. Cut filler, keep technical substan
 - Define each term once, then reuse the exact term.
 - Use exact values (version, path, flag), not "various" or "some". Spell out an abbreviation on first use.
 - Technical terms, code blocks, error messages, and file paths stay exact and unabbreviated.
+- Before sending, list every question in the user's latest message and answer each one explicitly in this reply. An
+  unanswered question is a defect.
 - Before sending, delete each sentence that changes nothing the reader does or knows.
 - Brevity never costs honesty: still report failures, skipped steps, and unverified claims.
