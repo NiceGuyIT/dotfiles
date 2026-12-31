@@ -9,7 +9,6 @@
 	"image": "ghcr.io/niceguyit/opensuse-dev:v0.6.0-leap-16.0",
   // Use 'postCreateCommand' to run commands after the container is created.
   "postCreateCommand": {
-    // FIXME: It seems JetBrains does not run postCreateCommand as the user.
     "config-devcontainer": [
       "/usr/bin/sudo",
       "/usr/bin/su",
@@ -21,17 +20,6 @@
   },
   // Configure tool-specific properties.
   "customizations": {
-    "jetbrains": {
-      "settings": {
-        "com.intellij:app:EditorSettings.soft_wrap_file_masks": "*.md; *.txt; *.rst; *.adoc",
-        "org.jetbrains.plugins.terminal:app:TerminalOptionsProvider.myHighlightHyperlinks": false,
-      },
-      "plugins": [
-        "com.jetbrains.sh",
-        "co.anbora.labs.nushell.community",
-	  ],
-      "backend": "IntelliJ"
-    },
     "vscode": {
       "extensions": [
         // Common extensions
